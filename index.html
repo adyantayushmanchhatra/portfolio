@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adyant Ayushman Chhatra</title>
+    
+    <!-- Added Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+    <style>
+        /* Color Variables */
+        :root {
+            --bg-color: rgb(14, 14, 17);
+            --text-main: #ffffff;
+            --text-accent: #1f52fc;
+            --nav-bg: #1a1a1a;
+            --nav-hover: #222222;
+            --btn-bg: #000000;
+            --btn-border: #008CBA; 
+        }
+
+        /* Light Mode Overrides */
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --text-main: #1a1a1a;
+            --text-accent: #0056b3;
+            --nav-bg: #f0f0f0;
+            --nav-hover: #e0e0e0;
+            --btn-bg: #ffffff;
+            --btn-border: #0056b3;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-bottom: 80px;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            background: var(--text-accent);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            z-index: 1001;
+        }
+
+        /* Navbar Container */
+        .bottom-navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-top: 2px solid var(--btn-border);
+            transition: height 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+        }
+
+        .bottom-navbar:hover {
+            height: 85px;
+            background-color: var(--nav-hover);
+        }
+
+        .bottom-navbar a {
+            color: var(--text-main);
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 8px; 
+        }
+
+        .bottom-navbar a:hover {
+            color: var(--text-accent);
+            font-size: 24px;
+        }
+
+        .bottom-navbar a.active {
+            background-color: var(--btn-border);
+            color: white;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            margin-left: 10%;
+            margin-top: 150px;
+            max-width: 800px;
+        }
+
+        .title { color: var(--text-main); font-size: 40px; font-family: 'Courier New', Courier, monospace; }
+        .subtitle { color: var(--text-accent); font-size: 30px; margin-top: 10px; }
+        .description { color: var(--text-main); font-size: 18px; margin-top: 10px; opacity: 0.8; }
+
+        .morph-btn {
+            background-color: var(--btn-bg);
+            color: var(--text-main);
+            border: 2px solid var(--btn-border);
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 30px;
+        }
+
+        .morph-btn:hover {
+            background-color: var(--btn-border);
+            color: white;
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(0, 140, 186, 0.4);
+            letter-spacing: 3px;
+        }
+
+        @media screen and (max-width: 800px) {
+            .content-wrapper { margin-left: 20px; margin-top: 100px; }
+            .title { font-size: 30px; }
+            .bottom-navbar a { font-size: 14px; }
+        }
+    </style>    
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()">😎|🌝</button>
+
+    <div class="content-wrapper">
+        <div class="title">Hey there! I am Adyant Ayushman Chhatra</div>
+        <div class="subtitle">Front-End / Back-End Developer, Tech-Analyst</div>
+        <div class="description">My name is Adyant Ayushman Chhatra, an avid coder, and my portfolio is a compilation of all my accomplishments and learning.</div>
+
+        <a href="about.html" style="text-decoration: none;">
+            <button class="morph-btn">About Me</button>
+        </a>
+    </div>
+
+    <nav class="bottom-navbar">
+       <nav class="bottom-navbar">
+    <a href="index.html" class="active"><i class="fa fa-home"></i> Home</a>
+    <a href="about.html"><i class="fa fa-user"></i> About</a>
+    <a href="portfolio.html"><i class="fa fa-briefcase"></i> Portfolio</a>
+    <a href="contact.html"><i class="fa fa-envelope"></i> Contact</a>
+</nav>
+
+    </nav>
+
+    <script>
+        function toggleTheme() {
+            const body = document.documentElement;
+            const currentTheme = body.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                body.setAttribute('data-theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+            }
+        }
+    </script>
+</body>
+</html>

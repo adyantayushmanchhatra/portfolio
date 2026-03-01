@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Adyant Ayushman Chhatra</title>
+        <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        :root {
+            --bg-color: rgb(14, 14, 17);
+            --text-main: #ffffff;
+            --text-accent: #008CBA;
+            --nav-bg: #1a1a1a;
+            --btn-border: #008CBA;
+            --glass-bg: rgba(255, 255, 255, 0.1); 
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --moving-light: #1f52fc; /* High intensity blue */
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --text-main: #1a1a1a;
+            --text-accent: #0056b3;
+            --nav-bg: #f0f0f0;
+            --btn-border: #0056b3;
+            --glass-bg: rgba(0, 0, 0, 0.05);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --moving-light: #0056b3; 
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            padding-bottom: 100px;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle { position: fixed; top: 20px; right: 20px; padding: 10px 20px; cursor: pointer; background: var(--text-accent); color: white; border: none; border-radius: 5px; font-weight: bold; z-index: 1001; }
+        .portfolio-container { padding: 100px 5% 50px; max-width: 1200px; margin: 0 auto; }
+        .title { color: var(--text-main); font-size: 44px; font-family: 'Courier New', monospace; border-bottom: 3px solid var(--text-accent); padding-bottom: 10px; display: inline-block;}
+        .subtitle { color: var(--text-main); font-size: 18px; margin-top: 15px; margin-bottom: 50px; opacity: 0.7; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* The Moving Border Container */
+        .project-card {
+            background: var(--nav-bg);
+            position: relative;
+            height: 380px;
+            overflow: hidden; /* Clips the spinning light */
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* THE LIGHT BEAM (SPINNING LAYER) */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            height: 200%; /* Larger than card to cover corners while spinning */
+            width: 200%;
+            background-image: conic-gradient(transparent, transparent, transparent, var(--moving-light));
+            animation: rotate 3s linear infinite;
+            opacity: 0; /* Hidden until hover */
+            transition: opacity 0.3s ease;
+        }
+
+        /* Blur layer for "Glow" intensity */
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 4px; /* Creates the border thickness */
+            background: var(--nav-bg);
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .project-card:hover { transform: translateY(-10px); }
+        .project-card:hover::before { opacity: 1; }
+
+        /* CONTENT LAYERS (Must be Z-index 2+) */
+        .card-content-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-front {
+            width: 100%; height: 100%; display: flex; flex-direction: column;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-image { width: 100%; height: 70%; overflow: hidden; }
+        .project-image img { width: 100%; height: 100%; object-fit: cover; }
+        .project-info { padding: 20px; flex-grow: 1; }
+        .project-title { color: var(--text-accent); font-size: 22px; font-weight: 600; }
+
+        .card-back {
+            position: absolute; bottom: -100%; left: 0; width: 100%; height: 100%;
+            background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 30px; box-sizing: border-box; text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover .card-front { opacity: 0; transform: scale(0.8); filter: blur(5px); }
+        .project-card:hover .card-back { bottom: 0; }
+
+        .overlay-text { color: var(--text-main); margin-bottom: 25px; line-height: 1.6; }
+        .project-links a {
+            color: var(--text-main); text-decoration: none; border: 1px solid var(--text-accent);
+            padding: 10px 20px; margin: 5px; display: inline-block; transition: 0.3s;
+            background: rgba(0, 140, 186, 0.1); font-weight: bold;
+        }
+        .project-links a:hover { background: var(--text-accent); color: white; box-shadow: 0 0 15px var(--moving-light); }
+
+          
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()">😎|🌝</button>
+
+    <div class="portfolio-container">
+        <div class="title">My Projects</div>
+        <div class="subtitle">High-impact development projects with a focus on technical analysis and design.</div>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="card-content-wrapper">
+                    <div class="card-front">
+                        <div class="project-image">
+                            <img src="Screenshot (28).png" alt="Project 1">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Dash Car Racing</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <p class="overlay-text">Dash is a thrilling car racing game meant to answer your need for speed.Made purely with HTML,JAVASCRIPT and CSS</p>
+                        <div class="project-links">
+                            
+                            <a href="https://adyantayushmanchhatra.github.io/dashcarrace/" target="_blank">Play▶️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-content-wrapper">
+                    <div class="card-front">
+                        <div class="project-image">
+                            <img src="Screenshot (33).png" alt="Project 2">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Universe Sandbox</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <p class="overlay-text">Universe Sandbox is somewhat a mockup of the app celestia.Just enjoy!</p>
+                        <div class="project-links">
+                            <a href="https://adyantayushmanchhatra.github.io/universesandbox/" target="_blank">Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+
+            <div class="project-card">
+                <div class="card-content-wrapper">
+                    <div class="card-front">
+                        <div class="project-image">
+                            <img src="Screenshot (40).png" alt="Project 2">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Breath</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <p class="overlay-text">Breath is a calmness website which helps you to calm down by breathing slowly with the circle</p>
+                        <div class="project-links">
+                            <a href="https://adyantayushmanchhatra.github.io/breath/" target="_blank">Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+
+
+                <br>
+
+
+
+                <div class="projects-grid">
+
+
+            <div class="project-card">
+                <div class="card-content-wrapper">
+                    <div class="card-front">
+                        <div class="project-image">
+                            <img src="Screenshot (41).png" alt="Project 2">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Infinite Draw</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <p class="overlay-text">Infinite Draw is a fun website that lets you draw anything using dots of different colours</p>
+                        <div class="project-links">
+                            <a href="https://adyantayushmanchhatra.github.io/infidraw/" target="_blank">Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+
+            <div class="project-card">
+                <div class="card-content-wrapper">
+                    <div class="card-front">
+                        <div class="project-image">
+                            <img src='Screenshot (43).png' alt="Project 2">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-title">Bubbles</div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <p class="overlay-text">Bubbles is a website which helps you manage your stress level. Just let everyhting go like the bubbles!</p>
+                        <div class="project-links">
+                            <a href="https://adyantayushmanchhatra.github.io/bubbles/" target="_blank">Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+
+
+    </div>
+
+    <nav class="bottom-navbar">
+    <a href="index.html"><i class="fa fa-home"></i>&nbsp;&nbsp; Home</a>
+    <a href="about.html" ><i class="fa fa-user"></i>&nbsp;&nbsp;About</a>
+    <a href="portfolio.html" class="active"><i class="fa fa-briefcase"></i>&nbsp;&nbsp;Portfolio</a>
+    <a href="contact.html"><i class="fa fa-envelope"></i>&nbsp;&nbsp; Contact</a>
+</nav>
+
+    <script>
+        function toggleTheme() {
+            const body = document.documentElement;
+            const currentTheme = body.getAttribute('data-theme');
+            body.setAttribute('data-theme', currentTheme === 'light' ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>
